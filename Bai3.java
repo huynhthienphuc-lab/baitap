@@ -1,34 +1,42 @@
-package Phần2;
-import java.util.ArrayList;
+package Phần1;
 import java.util.Scanner;
-
 public class Bai3 {
+
+class PhepTinh {
+    int x, y;
+
+    // Constructor không tham số
+    public PhepTinh() {
+        x = 0;
+        y = 0;
+    }
+
+    // Constructor có tham số
+    public PhepTinh(int x, int y) {
+        this.x = x;
+        this.y = y;
+    }
+
+    // Phương thức tính tổng
+    public int tinhTong() {
+        return x + y;
+    }
+}
+
+public class Main {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
 
-        ArrayList<String> ds = new ArrayList<>();
+        PhepTinh pt = new PhepTinh();
 
-        System.out.print("Nhap so luong sinh vien: ");
-        int n = sc.nextInt();
-        sc.nextLine();
+        System.out.print("Nhap x: ");
+        pt.x = sc.nextInt();
 
-        // Nhap ten sinh vien
-        for (int i = 0; i < n; i++) {
-            System.out.print("Nhap ten sinh vien thu " + (i + 1) + ": ");
-            String ten = sc.nextLine();
-            ds.add(ten);
-        }
+        System.out.print("Nhap y: ");
+        pt.y = sc.nextInt();
 
-        // Hien thi danh sach
-        System.out.println("\nDanh sach sinh vien:");
-
-        for (int i = 0; i < ds.size(); i++) {
-            System.out.println((i + 1) + ". " + ds.get(i));
-        }
-
-        // Hien thi so luong sinh vien
-        System.out.println("Tong so sinh vien: " + ds.size());
-
-        sc.close();
+        System.out.println("Tong hai so la: " + pt.tinhTong());
     }
+}
+
 }

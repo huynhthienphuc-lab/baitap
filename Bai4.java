@@ -1,34 +1,50 @@
-package Phần2;
-import java.util.ArrayList;
-import java.util.Collections;
+package Phần1;
 import java.util.Scanner;
-
 public class Bai4 {
+
+class Student {
+    String ten;
+    double diemToan, diemHoa;
+
+    // Constructor không tham số
+    public Student() {
+        ten = "";
+        diemToan = 0;
+        diemHoa = 0;
+    }
+
+    // Constructor có tham số
+    public Student(String ten, double diemToan, double diemHoa) {
+        this.ten = ten;
+        this.diemToan = diemToan;
+        this.diemHoa = diemHoa;
+    }
+
+    // Phương thức tính điểm trung bình
+    public double tinhDiemTB() {
+        return (diemToan + diemHoa) / 2;
+    }
+}
+
+public class Main {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
 
-        ArrayList<Integer> ds = new ArrayList<>();
+        Student st = new Student();
 
-        System.out.print("Nhap so luong phan tu n: ");
-        int n = sc.nextInt();
+        System.out.print("Nhap ten: ");
+        st.ten = sc.nextLine();
 
-        // Nhap danh sach
-        for (int i = 0; i < n; i++) {
-            System.out.print("Nhap phan tu thu " + (i + 1) + ": ");
-            int x = sc.nextInt();
-            ds.add(x);
-        }
+        System.out.print("Nhap diem Toan: ");
+        st.diemToan = sc.nextDouble();
 
-        // Sap xep tang dan
-        Collections.sort(ds);
+        System.out.print("Nhap diem Hoa: ");
+        st.diemHoa = sc.nextDouble();
 
-        System.out.println("Danh sach tang dan: " + ds);
-
-        // Sap xep giam dan
-        Collections.reverse(ds);
-
-        System.out.println("Danh sach giam dan: " + ds);
-
-        sc.close();
+        System.out.println("Ten sinh vien: " + st.ten);
+        System.out.println("Diem trung binh: " + st.tinhDiemTB());
     }
+}
+
+    
 }
